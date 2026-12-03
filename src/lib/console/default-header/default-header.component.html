@@ -35,7 +35,8 @@
          routerLink="/admin/dashboard"
          routerLinkActive="active"
          [routerLinkActiveOptions]="{ exact: true }"
-         title="Dashboard">
+         title="Dashboard"
+         aria-label="Dashboard">
         <i class="fa-solid fa-gauge-high me-2"></i>
         <span>Dashboard</span>
       </a>
@@ -59,7 +60,7 @@
             <a cNavLink
                [routerLink]="ws.defaultRoute"
                [class.active]="ws.key === activeSectionKey()">
-              @if (ws.icon) { <i [ngClass]="ws.icon" class="me-2 ws-icon"></i> }
+              @if (ws.icon) { <i [ngClass]="ws.icon" class="ws-icon"></i> }
               <span>{{ ws.label }}</span>
             </a>
           </c-nav-item>
