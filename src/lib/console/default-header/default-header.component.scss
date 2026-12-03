@@ -76,7 +76,14 @@
 }
 
 :host ::ng-deep .section-nav {
-  gap: 0.25rem;
+  // Spacing is defined once here. Measured for 13 sections (Inter 13px): text-only at 0.5rem fits
+  // from a 1353px viewport, 0.375rem plus an icon-only Dashboard from about 1231, icons (one
+  // 0.3rem gap) from 1626. Below that the strip still scrolls inside itself as the safety net.
+  --section-nav-gap: 0;            // between tabs; the padding gives the separation
+  --section-nav-pad-x: 0.5rem;
+  --section-nav-icon-gap: 0.3rem;  // the ONE icon-to-text gap (the icon carries no margin)
+
+  gap: var(--section-nav-gap);
   align-items: stretch;
   margin-left: 0.75rem;
   height: 100%;
@@ -96,8 +103,8 @@
   .nav-item .nav-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 0.65rem;
+    gap: var(--section-nav-icon-gap);
+    padding: 0.5rem var(--section-nav-pad-x);
     margin-bottom: -1px; // overlap the header's 1px bottom border
     border-bottom: 2px solid transparent;
     font-size: 0.8125rem;
@@ -107,7 +114,11 @@
     color: var(--cui-secondary-color);
     transition: color 120ms ease, border-color 120ms ease;
 
+    // Text-only by default: the label names the section, the icon is decoration beside it.
+    // Icons come back only where all of them fit (see the 1680px query below).
     .ws-icon {
+      display: none;
+      margin: 0;
       font-size: 0.8125rem;
       opacity: 0.7;
       transition: opacity 120ms ease, color 120ms ease;
@@ -133,18 +144,30 @@
     }
   }
 
-  // Below xxl (Bootstrap's 1400px) the tabs go text-only and a little tighter — at 1366 that is
-  // what lets all twelve fit on the header row. The label still names the section; the icon is
-  // decoration beside it.
-  @media (max-width: 1399.98px) {
-    gap: 0.125rem;
+  // Media queries cannot read custom properties, so the two breakpoints are literal here.
+  @media (min-width: 1680px) {
+    .nav-item .nav-link .ws-icon { display: inline-block; }
+  }
 
-    .nav-item .nav-link {
-      padding-left: 0.45rem;
-      padding-right: 0.45rem;
+  // Below 1366: tighter tabs (the Dashboard button goes icon-only at the same width, below).
+  @media (max-width: 1365.98px) {
+    --section-nav-pad-x: 0.375rem;
+  }
+}
 
-      .ws-icon { display: none; }
-    }
+// Below 1366 the Dashboard button shows its icon only. The label is visually hidden, not removed:
+// the link keeps its `title` and `aria-label`, so it still reads "Dashboard" to a screen reader.
+@media (max-width: 1365.98px) {
+  :host ::ng-deep .header-home span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 }
 
