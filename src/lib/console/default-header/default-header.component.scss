@@ -76,9 +76,10 @@
 }
 
 :host ::ng-deep .section-nav {
-  // Spacing is defined once here. Measured for 13 sections (Inter 13px): text-only at 0.5rem fits
-  // from a 1353px viewport, 0.375rem plus an icon-only Dashboard from about 1231, icons (one
-  // 0.3rem gap) from 1626. Below that the strip still scrolls inside itself as the safety net.
+  // Spacing is defined once here; the tiers below only change these values. Measured live for 13
+  // sections: the text-only strip is ~678px of labels plus 26px per 1px of side padding, and its
+  // space grows 1:1 with the viewport. Each tier keeps at least ~15px spare; past the last one the
+  // strip still scrolls inside itself as the safety net.
   --section-nav-gap: 0;            // between tabs; the padding gives the separation
   --section-nav-pad-x: 0.5rem;
   --section-nav-icon-gap: 0.3rem;  // the ONE icon-to-text gap (the icon carries no margin)
@@ -144,30 +145,51 @@
     }
   }
 
-  // Media queries cannot read custom properties, so the two breakpoints are literal here.
-  @media (min-width: 1680px) {
+  // Media queries cannot read custom properties, so the breakpoints are literal here.
+  //   >= 1760      icons, 0.5rem          (icon strip ~1159px)
+  //   1500-1759    text,  0.5rem
+  //   1440-1499    text,  0.4375rem
+  //   1366-1439    text,  0.4375rem + icon-only Dashboard          (below)
+  //   < 1366       text,  0.3125rem + icon-only Dashboard and Dark toggle (below)
+  @media (min-width: 1760px) {
     .nav-item .nav-link .ws-icon { display: inline-block; }
   }
 
-  // Below 1366: tighter tabs (the Dashboard button goes icon-only at the same width, below).
+  @media (max-width: 1499.98px) {
+    --section-nav-pad-x: 0.4375rem;
+  }
+
   @media (max-width: 1365.98px) {
-    --section-nav-pad-x: 0.375rem;
+    --section-nav-pad-x: 0.3125rem;
   }
 }
 
-// Below 1366 the Dashboard button shows its icon only. The label is visually hidden, not removed:
-// the link keeps its `title` and `aria-label`, so it still reads "Dashboard" to a screen reader.
+// A label hidden from sight but kept for screen readers (Bootstrap's visually-hidden; the
+// component SCSS does not import the Bootstrap mixins). Never display:none: the label is the name.
+@mixin header-label-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Below 1440 the Dashboard button shows its icon only; the link keeps its `title` and
+// `aria-label`, so it still reads "Dashboard".
+@media (max-width: 1439.98px) {
+  :host ::ng-deep .header-home span { @include header-label-visually-hidden; }
+}
+
+// Below 1366 the Dark/Light toggle shows its icon only too; the button keeps its `title` and
+// `aria-label`. Section mode only (the header row holds `.section-nav`): the POS / Care header-nav
+// shells keep their labelled toggle.
 @media (max-width: 1365.98px) {
-  :host ::ng-deep .header-home span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
+  :host ::ng-deep > .container-fluid:has(> .section-nav) > .header-theme-toggle span {
+    @include header-label-visually-hidden;
   }
 }
 
