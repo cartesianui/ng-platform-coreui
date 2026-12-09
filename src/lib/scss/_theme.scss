@@ -235,12 +235,8 @@ typeahead-container {
   }
   default-actions .app-actions,
   page-actions .app-actions { margin-bottom: 0; }
-  default-actions .app-actions .col-md-7,
-  page-actions .app-actions .col-md-7 { display: none; }
   default-actions .app-actions .row,
   page-actions .app-actions .row { flex-wrap: nowrap; width: auto; margin: 0; }
-  default-actions .app-actions .col-md-5,
-  page-actions .app-actions .col-md-5 { width: auto; flex: 0 0 auto; padding: 0; }
 }
 
 // Icon badge + title + subtitle when a form opts into the richer header
@@ -282,12 +278,8 @@ typeahead-container {
   page-actions { margin-left: auto; }
   default-actions .app-actions,
   page-actions .app-actions { margin-bottom: 0; }
-  default-actions .app-actions .col-md-7,
-  page-actions .app-actions .col-md-7 { display: none; }
   default-actions .app-actions .row,
   page-actions .app-actions .row { flex-wrap: nowrap; width: auto; margin: 0; }
-  default-actions .app-actions .col-md-5,
-  page-actions .app-actions .col-md-5 { width: auto; flex: 0 0 auto; padding: 0; }
 }
 
 // Uppercase section label inside the form body (mockup section dividers).
@@ -1522,7 +1514,8 @@ a:hover {
   margin-bottom: 0;
   padding-bottom: 0;
 }
-// Collapse the actions grid down to just the right-aligned buttons.
+// Collapse the actions grid down to just the right-aligned buttons. The empty search column is
+// hidden, and the row wraps below md, by default-actions.component.scss (ng-platform-common).
 :has(> page-title) > page-actions .app-actions {
   margin-bottom: 0;
 }
@@ -1530,15 +1523,6 @@ a:hover {
   flex-wrap: nowrap;
   width: auto;
   margin: 0;
-}
-:has(> page-title) > page-actions .app-actions .col-md-7 {
-  display: none;
-}
-:has(> page-title) > page-actions .app-actions .col-md-5 {
-  width: auto;
-  max-width: none;
-  flex: 0 0 auto;
-  padding: 0;
 }
 // Give the header row breathing room above the connected card.
 :has(> page-title) > .main-content {
