@@ -631,6 +631,15 @@ textarea.form-control {
   min-width: 0;
 }
 
+// The control's own input keeps a 120px minimum. In a narrow group that pushed
+// the text past the border and under the next field (sales order create, 1400px).
+// Here it shrinks with the group, and a long name ends in an ellipsis.
+// `.form-control` is only there to outrank the component's own rule.
+.input-group > selectable-control .lookup-input-wrapper.form-control input {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
 .input-group > selectable-control:not(:first-child) .lookup-input-wrapper {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
