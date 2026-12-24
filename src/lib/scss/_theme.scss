@@ -986,9 +986,13 @@ textarea.form-control {
   font-weight: 500;
   text-align: right;
   font-variant-numeric: tabular-nums;
-  background: var(--ct-surface) !important;
-  color: var(--ct-text) !important;
   border-color: var(--cui-border-color) !important;
+
+  // Read-only (e.g. the discount of a paid order) keeps the theme's read-only look.
+  &:not([readonly]) {
+    background: var(--ct-surface) !important;
+    color: var(--ct-text) !important;
+  }
 }
 
 // Right zone — totals readout (highlighted card).
