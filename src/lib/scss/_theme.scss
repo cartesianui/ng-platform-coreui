@@ -988,8 +988,8 @@ textarea.form-control {
   font-variant-numeric: tabular-nums;
   border-color: var(--cui-border-color) !important;
 
-  // Read-only (e.g. the discount of a paid order) keeps the theme's read-only look.
-  &:not([readonly]) {
+  // Read-only (a paid order) or disabled (an issued invoice) keeps the theme's locked look.
+  &:not([readonly]):not(:disabled) {
     background: var(--ct-surface) !important;
     color: var(--ct-text) !important;
   }
