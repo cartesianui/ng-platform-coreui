@@ -986,9 +986,13 @@ textarea.form-control {
   font-weight: 500;
   text-align: right;
   font-variant-numeric: tabular-nums;
-  background: var(--ct-surface) !important;
-  color: var(--ct-text) !important;
   border-color: var(--cui-border-color) !important;
+
+  // Read-only (a paid order) or disabled (an issued invoice) keeps the theme's locked look.
+  &:not([readonly]):not(:disabled) {
+    background: var(--ct-surface) !important;
+    color: var(--ct-text) !important;
+  }
 }
 
 // Right zone — totals readout (highlighted card).
