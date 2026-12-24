@@ -1,5 +1,6 @@
 @use "@coreui/coreui/scss/mixins/transition" as *;
 @use "@coreui/coreui/scss/mixins/color-mode" as *;
+@use "@coreui/coreui/scss/mixins/breakpoints" as *;
 @use "variables" as *;
 
 body {
@@ -617,6 +618,37 @@ textarea.form-control {
   }
 }
 
+// Below `md` the two columns stack, so there is no height to share out: the
+// second one (the items) was cut off, with nothing to scroll. The form takes
+// its own height there and the drawer body scrolls it. The selectors repeat
+// the ones above, because they have to outweigh them.
+@include media-breakpoint-down(md) {
+  .bounded-form,
+  .offcanvas-body .bounded-form .main-content,
+  .bounded-form .main-content > form,
+  .bounded-form .main-content > form > .row,
+  .bounded-form .main-content > .row,
+  .bounded-form .main-content > tabset > .tab-content,
+  .bounded-form .main-content > tabset > .tab-content > tab.tab-pane.active > form,
+  .bounded-form .main-content > tabset > .tab-content > tab.tab-pane.active > form > .row,
+  .bounded-form .doc-form-card-body {
+    height: auto;
+    overflow: visible;
+  }
+
+  .bounded-form > .main-content > form > .row,
+  .bounded-form > .main-content > .row,
+  .bounded-form > .main-content > tabset > .tab-content > tab.tab-pane.active > form > .row {
+    flex-wrap: wrap;
+
+    > .col-md-4,
+    > .col-md-8 {
+      height: auto;
+      overflow: visible;
+    }
+  }
+}
+
 // `<selectable-control>` inside an `.input-group` (e.g. a "Product" addon in
 // front of the lookup). Bootstrap's join rules (shared border, squared inner
 // corners) reach only DIRECT children, and this control's bordered element is
@@ -925,6 +957,18 @@ textarea.form-control {
   width: 7rem;
   flex: 0 0 auto;
   font-variant-numeric: tabular-nums;
+}
+
+// On a phone the group gives way to its label instead of running past the card.
+@include media-breakpoint-down(md) {
+  .doc-totals__inputs,
+  .doc-totals .doc-totals__field > .input-group {
+    min-width: 0;
+  }
+
+  .doc-totals__field {
+    max-width: 100%;
+  }
 }
 
 // A switch (e.g. Apply Tax) centred on the inputs: drop the form-check's
