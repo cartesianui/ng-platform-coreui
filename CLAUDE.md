@@ -119,7 +119,6 @@ Do NOT:
 WORKFLOW
 ────────────────────────────────────────
 - Make incremental, minimal changes
-- Start with SIDEBAR ONLY
 - Ask before moving to the next area
 - Treat this as a long-lived design system
 
@@ -130,7 +129,7 @@ This project uses a shared Angular library that extends CoreUI.
 
 Path:
 main app/mono repo path is ng-web
-lib that extends coreui theme ng-web/projects/shared/coreui
+lib that extends coreui theme ng-web/projects/platform/coreui
 
 Details:
 - This library EXTENDS the CoreUI theme
@@ -152,5 +151,3 @@ Constraints:
 - Do NOT assume app-level overrides
 - Do NOT suggest per-app theming
 - All Sass overrides must be suitable for a shared, reusable library
-
-BEGIN WITH SIDEBAR MODERNIZATION ONLY.
