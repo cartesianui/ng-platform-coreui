@@ -618,6 +618,27 @@ textarea.form-control {
   }
 }
 
+// A document opened from its own link is a page, not a drawer: no parent has a
+// height, so the items card shrank to its lines and the totals came up right
+// under them. There the form takes at least the height the window leaves (the
+// page header and footer are the 9rem) and the columns stretch to it; more
+// lines simply make the page longer.
+@include media-breakpoint-up(md) {
+  router-outlet + .bounded-form {
+    height: auto;
+    min-height: calc(100vh - 9rem);
+
+    > .main-content > form > .row > .col-md-4,
+    > .main-content > .row > .col-md-4,
+    > .main-content > tabset > .tab-content > tab.tab-pane.active > form > .row > .col-md-4,
+    > .main-content > form > .row > .col-md-8,
+    > .main-content > .row > .col-md-8,
+    > .main-content > tabset > .tab-content > tab.tab-pane.active > form > .row > .col-md-8 {
+      height: auto;
+    }
+  }
+}
+
 // Below `md` the two columns stack, so there is no height to share out: the
 // second one (the items) was cut off, with nothing to scroll. The form takes
 // its own height there and the drawer body scrolls it. The selectors repeat
